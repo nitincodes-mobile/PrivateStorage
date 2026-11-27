@@ -2,6 +2,14 @@
   "name": "PrivateStorage",
   "version": "0.0.1",
   "private": true,
+  "codegenConfig": {
+    "name": "NativeApiKeySpec",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.privatestorage"
+    }
+  },
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",

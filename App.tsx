@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Text, Button, StyleSheet, ScrollView, Alert } from 'react-native';
-const [biometricType, setBiometricType] = useState<string | null>(null);
 import { generateToken, SecureStore } from './src/utils/secureStorage';
+import ApiKeyService from './src/services/ApiKeyService';
 
 export default function App() {
   const [accessToken, setAccessToken] = useState('');
   const [refreshToken, setRefreshToken] = useState('');
   const [status, setStatus] = useState('Ready');
+  const [biometricType, setBiometricType] = useState<string | null>(null);
 
   // Generate tokens
   const handleGenerate = () => {
@@ -94,6 +95,16 @@ export default function App() {
     }
   };
 
+  const handleGetApiKey = () => {
+    try {
+      const apiKey = ApiKeyService.getApiKey();
+
+      console.log('API key available:', apiKey);
+    } catch (error) {
+      console.log('Unable to retrieve API key:', error);
+    }
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.heading}>Secure Storage Testing</Text>
@@ -113,6 +124,7 @@ export default function App() {
       <Button title="4. Get Access Token" onPress={handleBiometricLogin} />
       <Button title="5. Clear Tokens" onPress={handleClear} />
       <Button title="6. Check Biometric Support" onPress={checkBiometrics} />
+      <Button title="Get API Key" onPress={handleGetApiKey} />
     </ScrollView>
   );
 }
